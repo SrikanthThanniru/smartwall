@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProductBySlug, products } from "@/lib/data/products";
 import { categoryLabel } from "@/lib/data/categories";
 import { site } from "@/lib/site";
 import { AddToCartButton } from "@/components/products/AddToCartButton";
+import { ProductDetailImage } from "@/components/products/ProductDetailImage";
 
 function formatInr(n: number) {
   return new Intl.NumberFormat("en-IN", {
@@ -54,16 +54,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
       </nav>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-14">
-        <div className="img-hover-wrap group relative aspect-[3/4] bg-neutral-100">
-          <Image
-            src={product.image}
-            alt={product.name}
-            fill
-            priority
-            className="img-hover object-cover"
-            sizes="(max-width: 1024px) 100vw, 50vw"
-          />
-        </div>
+        <ProductDetailImage src={product.image} alt={product.name} />
 
         <div>
           <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-neutral-400">

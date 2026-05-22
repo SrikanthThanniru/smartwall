@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -41,14 +42,18 @@ export function Header() {
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white shadow-sm">
+    <header className="sticky top-0 z-50 border-b border-sw-sky/50 bg-white shadow-sm">
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
-        <div className="flex h-14 items-center gap-3 sm:h-16 sm:gap-4">
-          <Link
-            href="/"
-            className="shrink-0 font-display text-xl font-semibold tracking-tight text-neutral-900 sm:text-2xl"
-          >
-            {site.name}
+        <div className="flex h-16 items-center gap-3 sm:h-[4.25rem] sm:gap-4">
+          <Link href="/" className="flex shrink-0 items-center py-1">
+            <Image
+              src="/logo/smart-wall.png"
+              alt={site.name}
+              width={220}
+              height={88}
+              priority
+              className="h-12 w-auto sm:h-14 md:h-[3.75rem]"
+            />
           </Link>
 
           <div className="hidden min-w-0 flex-1 justify-center px-4 md:flex">
@@ -64,7 +69,7 @@ export function Header() {
             </Link>
             <Link
               href="/cart"
-              className="relative inline-flex items-center gap-2 rounded-md border border-neutral-900 bg-neutral-900 px-3 py-2 text-sm font-semibold text-white transition hover:bg-neutral-800"
+              className="relative inline-flex items-center gap-2 rounded-md border border-sw-indigo bg-sw-indigo px-3 py-2 text-sm font-semibold text-white transition hover:border-sw-indigo-dark hover:bg-sw-indigo-dark"
             >
               <svg
                 className="h-4 w-4"
@@ -81,7 +86,7 @@ export function Header() {
               </svg>
               <span className="hidden sm:inline">Cart</span>
               {hydrated && itemCount > 0 ? (
-                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-400 px-1 text-[10px] font-bold text-neutral-900">
+                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-sw-pink px-1 text-[10px] font-bold text-white">
                   {itemCount > 99 ? "99+" : itemCount}
                 </span>
               ) : null}

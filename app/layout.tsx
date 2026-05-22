@@ -49,7 +49,7 @@ export default function RootLayout({
       className={`${inter.variable} h-full antialiased`}
       data-scroll-behavior="smooth"
     >
-      <body className="flex min-h-full flex-col overflow-x-clip bg-white font-sans text-neutral-900">
+      <body className="flex min-h-full flex-col overflow-x-clip bg-white font-sans text-foreground">
         <Providers>
           <Header />
           <main className="min-w-0 flex-1 overflow-x-clip">{children}</main>

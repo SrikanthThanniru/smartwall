@@ -83,7 +83,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
             </Link>
             <Link
               href="/gallery"
-              className="inline-flex min-h-[44px] min-w-[160px] items-center justify-center rounded-sm border border-white/60 bg-white/10 px-7 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
+              className="inline-flex min-h-[44px] min-w-[160px] items-center justify-center rounded-sm border-2 border-sw-pink bg-sw-pink/20 px-7 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-sw-pink/35"
             >
               Get inspired
             </Link>

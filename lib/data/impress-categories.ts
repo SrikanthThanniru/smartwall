@@ -30,12 +30,6 @@ export const impressCategories = [
       "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400&q=80",
   },
   {
-    title: "Classroom kits",
-    href: "/products?category=educational-bundles",
-    image:
-      "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400&q=80",
-  },
-  {
     title: "Eco finishes",
     href: "/products?category=wall-paints",
     image:

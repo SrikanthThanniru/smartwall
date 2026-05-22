@@ -16,7 +16,7 @@ export function SubHeader() {
   const pathname = usePathname();
 
   return (
-    <div className="border-t border-neutral-200 bg-neutral-50">
+    <div className="border-t border-sw-sky/40 bg-sw-sky-light">
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
         <nav
           className="flex flex-wrap items-center justify-center gap-x-1 gap-y-1 py-2.5 sm:gap-x-4 lg:gap-x-6"
@@ -30,8 +30,8 @@ export function SubHeader() {
                 href={item.href}
                 className={`whitespace-nowrap rounded-sm px-2.5 py-1.5 text-sm font-medium transition sm:px-3 ${
                   active
-                    ? "bg-neutral-900 text-white"
-                    : "text-neutral-700 hover:bg-neutral-200/80 hover:text-neutral-900"
+                    ? "bg-sw-indigo text-white"
+                    : "text-sw-indigo/80 hover:bg-sw-sky/40 hover:text-sw-indigo"
                 }`}
               >
                 {item.label}

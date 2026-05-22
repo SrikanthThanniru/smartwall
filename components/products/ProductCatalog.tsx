@@ -58,8 +58,8 @@ export function ProductCatalog({
           onClick={() => setCategory("all")}
           className={`rounded-full px-4 py-2 text-sm font-medium transition ${
             category === "all"
-              ? "bg-stone-900 text-white"
-              : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+              ? "bg-sw-indigo text-white"
+              : "bg-sw-sky-light text-sw-indigo/80 hover:bg-sw-sky/40"
           }`}
         >
           All
@@ -71,8 +71,8 @@ export function ProductCatalog({
             onClick={() => setCategory(c.id)}
             className={`rounded-full px-4 py-2 text-sm font-medium transition ${
               category === c.id
-                ? "bg-neutral-900 text-white"
-                : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                ? "bg-sw-indigo text-white"
+                : "bg-sw-sky-light text-sw-indigo/80 hover:bg-sw-sky/40"
             }`}
           >
             {c.label}
@@ -91,7 +91,7 @@ export function ProductCatalog({
           No products match your filters. Try another category or clear search.
         </p>
       ) : (
-        <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid items-start gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}

@@ -22,7 +22,7 @@ export function HomeAboutSection() {
           <div className="mt-8 flex justify-center">
             <Link
               href="/about"
-              className="inline-flex rounded-sm border border-neutral-900 bg-neutral-900 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-neutral-800"
+              className="inline-flex rounded-sm border border-sw-indigo bg-sw-indigo px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-sw-indigo-dark"
             >
               Read our story
             </Link>

@@ -2,12 +2,27 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #2d2845;
+  /* SmartWall logo palette */
+  --sw-indigo: #4a3d8f;
+  --sw-indigo-dark: #362b6e;
+  --sw-pink: #e8539a;
+  --sw-pink-dark: #cf3f84;
+  --sw-sky: #8ecae6;
+  --sw-sky-light: #e8f4fa;
+  --sw-terracotta: #e8936f;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-sw-indigo: var(--sw-indigo);
+  --color-sw-indigo-dark: var(--sw-indigo-dark);
+  --color-sw-pink: var(--sw-pink);
+  --color-sw-pink-dark: var(--sw-pink-dark);
+  --color-sw-sky: var(--sw-sky);
+  --color-sw-sky-light: var(--sw-sky-light);
+  --color-sw-terracotta: var(--sw-terracotta);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
@@ -40,7 +55,7 @@ body {
   color: var(--foreground);
 }
 
-/* Smooth zoom on hover — use .img-hover-wrap on container + .img-hover on image */
+/* Smooth zoom on hover */
 .img-hover-wrap {
   overflow: hidden;
 }

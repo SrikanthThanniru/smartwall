@@ -1,8 +1,10 @@
-import Image from "next/image";
+"use client";
+
 import Link from "next/link";
 import type { Product } from "@/lib/types";
 import { categoryLabel } from "@/lib/data/categories";
 import { site } from "@/lib/site";
+import { AdaptiveImageFrame } from "@/components/media/AdaptiveImageFrame";
 
 function formatInr(n: number) {
   return new Intl.NumberFormat("en-IN", {
@@ -15,28 +17,26 @@ function formatInr(n: number) {
 export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="group flex flex-col">
-      <div className="img-hover-wrap relative aspect-[3/4] bg-neutral-100">
+      <AdaptiveImageFrame
+        src={product.image}
+        alt={product.name}
+        aspectMode="landscape"
+      >
         <Link
           href={`/products/${product.slug}`}
-          className="absolute inset-0 block"
-        >
-          <Image
-            src={product.image}
-            alt={product.name}
-            fill
-            className="img-hover object-cover"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          />
-        </Link>
+          className="absolute inset-0 z-[1]"
+          aria-label={product.name}
+        />
         {!product.inStock ? (
-          <span className="absolute left-3 top-3 z-10 bg-white/95 px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-neutral-700">
+          <span className="absolute left-3 top-3 z-[2] bg-white/95 px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-neutral-700">
             Out of stock
           </span>
         ) : null}
         <button
           type="button"
           aria-label="Save to wishlist"
-          className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200/80 bg-white/90 text-neutral-500 opacity-0 shadow-sm transition hover:text-neutral-900 group-hover:opacity-100"
+          className="absolute right-3 top-3 z-[2] flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200/80 bg-white/90 text-neutral-500 opacity-0 shadow-sm transition hover:text-neutral-900 group-hover:opacity-100"
+          onClick={(e) => e.preventDefault()}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -50,7 +50,7 @@ export function ProductCard({ product }: { product: Product }) {
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
           </svg>
         </button>
-      </div>
+      </AdaptiveImageFrame>
 
       <div className="pt-3">
         <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-neutral-400">

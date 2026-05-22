@@ -31,7 +31,7 @@ export function SearchBar({ className = "" }: { className?: string }) {
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder="What can we help you find?"
-        className="w-full rounded-md border border-neutral-200 bg-neutral-50 py-2.5 pl-4 pr-11 text-sm text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-neutral-900 focus:bg-white"
+        className="w-full rounded-md border border-sw-sky/60 bg-sw-sky-light py-2.5 pl-4 pr-11 text-sm text-foreground outline-none transition placeholder:text-neutral-400 focus:border-sw-indigo focus:bg-white focus:ring-2 focus:ring-sw-sky/50"
       />
       <button
         type="submit"
